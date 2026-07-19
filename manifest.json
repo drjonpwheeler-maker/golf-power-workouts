@@ -1,0 +1,62 @@
+{
+  "name": "Golf Power Workouts",
+  "short_name": "Golf Power",
+  "description": "30-minute golf power workouts to increase ball speed. Track exercises, weights, and progress.",
+  "start_url": "/golf-power-workouts/",
+  "scope": "/golf-power-workouts/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0f1419",
+  "background_color": "#0f1419",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%230f1419' width='192' height='192'/><circle cx='96' cy='96' r='76' fill='%23d4af37'/><circle cx='96' cy='96' r='66' fill='%230f1419'/><path d='M96 40 L108 75 L145 75 L115 100 L127 135 L96 110 L65 135 L77 100 L47 75 L84 75 Z' fill='%23d4af37'/></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect fill='%230f1419' width='512' height='512'/><circle cx='256' cy='256' r='200' fill='%23d4af37'/><circle cx='256' cy='256' r='175' fill='%230f1419'/><path d='M256 100 L286 200 L390 200 L305 265 L335 365 L256 300 L177 365 L207 265 L122 200 L226 200 Z' fill='%23d4af37'/></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 720'><rect fill='%230f1419' width='540' height='720'/><rect fill='%231a2332' y='0' width='540' height='80'/><circle cx='270' cy='40' r='20' fill='%23d4af37'/><text x='270' y='70' font-size='24' font-weight='600' fill='%23d4af37' text-anchor='middle'>Golf Power</text><rect fill='%232a3d52' y='100' width='260' height='50' x='10' rx='8'/><rect fill='%232a3d52' y='100' width='260' height='50' x='280' rx='8'/><rect fill='%232a3d52' y='165' width='260' height='50' x='10' rx='8'/><rect fill='%232a3d52' y='165' width='260' height='50' x='280' rx='8'/></svg>",
+      "sizes": "540x720",
+      "type": "image/svg+xml",
+      "form_factor": "narrow"
+    }
+  ],
+  "categories": ["fitness", "productivity"],
+  "shortcuts": [
+    {
+      "name": "Start Rotation Power",
+      "short_name": "Rotation",
+      "description": "Begin the core and rotational velocity workout",
+      "url": "/golf-power-workouts/?workout=1",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><rect fill='%230f1419' width='96' height='96'/><circle cx='48' cy='48' r='38' fill='%23d4af37'/><circle cx='48' cy='48' r='33' fill='%230f1419'/><path d='M48 20 L54 37 L72 37 L57 50 L63 67 L48 55 L33 67 L39 50 L24 37 L42 37 Z' fill='%23d4af37'/></svg>",
+          "sizes": "96x96",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Start Lower Body Blast",
+      "short_name": "Lower Blast",
+      "description": "Begin the hip explosiveness and ground force workout",
+      "url": "/golf-power-workouts/?workout=2",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><rect fill='%230f1419' width='96' height='96'/><circle cx='48' cy='48' r='38' fill='%23d4af37'/><circle cx='48' cy='48' r='33' fill='%230f1419'/><path d='M48 20 L54 37 L72 37 L57 50 L63 67 L48 55 L33 67 L39 50 L24 37 L42 37 Z' fill='%23d4af37'/></svg>",
+          "sizes": "96x96",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
+}

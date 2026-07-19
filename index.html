@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="30-minute golf power workouts to increase ball speed. Track exercises, weights, and progress.">
+  <meta name="theme-color" content="#0f1419">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Golf Power">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect fill='%230f1419' width='180' height='180'/><circle cx='90' cy='90' r='70' fill='%23d4af37'/><circle cx='90' cy='90' r='60' fill='%230f1419'/><path d='M90 40 L100 70 L130 70 L105 90 L115 120 L90 100 L65 120 L75 90 L50 70 L80 70 Z' fill='%23d4af37'/></svg>">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect fill='%230f1419' width='180' height='180'/><circle cx='90' cy='90' r='70' fill='%23d4af37'/><circle cx='90' cy='90' r='60' fill='%230f1419'/><path d='M90 40 L100 70 L130 70 L105 90 L115 120 L90 100 L65 120 L75 90 L50 70 L80 70 Z' fill='%23d4af37'/></svg>">
+  <title>Golf Power Workouts</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f1419;
+      color: #e8eaed;
+      height: 100%;
+    }
+    
+    body {
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      min-height: 100vh;
+    }
+    
+    .header {
+      background: linear-gradient(135deg, #1a2332 0%, #0f1419 100%);
+      padding: 16px;
+      border-bottom: 1px solid #2a3d52;
+      text-align: center;
+    }
+    
+    .header h1 {
+      font-size: 24px;
+      font-weight: 600;
+      margin: 0 0 4px;
+      color: #d4af37;
+    }
+    
+    .header p {
+      font-size: 12px;
+      color: #8a9aaa;
+      margin: 0;
+    }
+    
+    .container {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    
+    .workout-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    
+    .tab-btn {
+      padding: 12px;
+      border: 1px solid #2a3d52;
+      border-radius: 8px;
+      background: #1a2332;
+      color: #8a9aaa;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 13px;
+      transition: all 0.2s;
+    }
+    
+    .tab-btn:active {
+      transform: scale(0.98);
+    }
+    
+    .tab-btn.active {
+      border: 2px solid #d4af37;
+      background: #2a3d52;
+      color: #d4af37;
+    }
+    
+    .workout-display {
+      border: 1px solid #2a3d52;
+      border-radius: 12px;
+      padding: 16px;
+      background: #1a2332;
+      margin-bottom: 16px;
+    }
+    
+    .workout-header {
+      margin-bottom: 16px;
+    }
+    
+    .workout-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0 0 4px;
+      color: #d4af37;
+    }
+    
+    .workout-subtitle {
+      font-size: 13px;
+      color: #8a9aaa;
+      margin: 0;
+    }
+    
+    .exercise-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+      max-height: 500px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    
+    .exercise-item {
+      display: grid;
+      grid-template-columns: 24px 1fr auto;
+      gap: 12px;
+      align-items: start;
+      padding: 12px;
+      border: 1px solid #2a3d52;
+      border-radius: 8px;
+      background: #0f1419;
+      transition: all 0.2s;
+    }
+    
+    .exercise-item.checked {
+      opacity: 0.5;
+      border-color: #4a5f72;
+    }
+    
+    .exercise-item input[type="checkbox"] {
+      cursor: pointer;
+      margin-top: 2px;
+      accent-color: #d4af37;
+      width: 20px;
+      height: 20px;
+    }
+    
+    .exercise-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    
+    .exercise-name {
+      font-weight: 500;
+      font-size: 14px;
+      color: #e8eaed;
+      margin: 0;
+      line-height: 1.3;
+    }
+    
+    .exercise-name.checked {
+      text-decoration: line-through;
+      color: #8a9aaa;
+    }
+    
+    .exercise-meta {
+      font-size: 12px;
+      color: #8a9aaa;
+      margin: 0;
+    }
+    
+    .exercise-weight {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .exercise-weight input {
+      width: 60px;
+      padding: 6px 8px;
+      font-size: 12px;
+      border: 1px solid #2a3d52;
+      border-radius: 4px;
+      background: #0f1419;
+      color: #e8eaed;
+    }
+    
+    .exercise-weight input:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    
+    .progress-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    
+    .progress-card {
+      background: #0f1419;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #2a3d52;
+      text-align: center;
+    }
+    
+    .progress-label {
+      font-size: 12px;
+      color: #8a9aaa;
+      margin: 0 0 8px;
+    }
+    
+    .progress-value {
+      font-size: 28px;
+      font-weight: 600;
+      color: #d4af37;
+      margin: 0;
+    }
+    
+    .action-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    
+    .reset-btn, .complete-btn {
+      padding: 12px;
+      border: 1px solid #2a3d52;
+      border-radius: 8px;
+      background: #1a2332;
+      color: #8a9aaa;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    
+    .reset-btn:active, .complete-btn:active {
+      transform: scale(0.98);
+    }
+    
+    .complete-btn {
+      border-color: #d4af37;
+      color: #d4af37;
+    }
+    
+    .stats-panel {
+      border: 1px solid #2a3d52;
+      border-radius: 12px;
+      padding: 16px;
+      background: #1a2332;
+      margin-bottom: 16px;
+    }
+    
+    .stats-panel h3 {
+      font-size: 14px;
+      color: #d4af37;
+      margin: 0 0 12px;
+      font-weight: 600;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    
+    .stat-item {
+      background: #0f1419;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #2a3d52;
+    }
+    
+    .stat-label {
+      font-size: 11px;
+      color: #8a9aaa;
+      margin: 0 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .stat-value {
+      font-size: 18px;
+      font-weight: 600;
+      color: #e8eaed;
+      margin: 0;
+    }
+    
+    .install-prompt {
+      background: #2a3d52;
+      border: 1px solid #3a4d62;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 16px;
+      display: none;
+    }
+    
+    .install-prompt.show {
+      display: block;
+    }
+    
+    .install-prompt p {
+      font-size: 12px;
+      color: #e8eaed;
+      margin: 0 0 8px;
+    }
+    
+    .install-prompt button {
+      width: 100%;
+      padding: 10px;
+      background: #d4af37;
+      color: #0f1419;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    
+    .footer {
+      padding: 12px 16px;
+      text-align: center;
+      font-size: 11px;
+      color: #8a9aaa;
+      border-top: 1px solid #2a3d52;
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>⛳ Golf Power</h1>
+    <p>30-minute ball speed workouts</p>
+  </div>
+  
+  <div class="container">
+    <div id="installPrompt" class="install-prompt">
+      <p>Install this app to your home screen for quick access</p>
+      <button onclick="installApp()">Install app</button>
+      <button onclick="dismissInstall()" style="background: transparent; color: #d4af37; margin-top: 4px;">Dismiss</button>
+    </div>
+    
+    <div class="workout-tabs">
+      <button class="tab-btn active" onclick="switchWorkout(1)">Rotation Power</button>
+      <button class="tab-btn" onclick="switchWorkout(2)">Lower Blast</button>
+      <button class="tab-btn" onclick="switchWorkout(3)">Upper Power</button>
+      <button class="tab-btn" onclick="switchWorkout(4)">Full Chain</button>
+    </div>
+    
+    <div class="workout-display">
+      <div class="workout-header">
+        <h2 class="workout-title" id="workoutTitle">Rotation Power</h2>
+        <p class="workout-subtitle" id="workoutSubtitle">Core & rotational velocity</p>
+      </div>
+      <div class="exercise-list" id="exerciseList"></div>
+      <div class="progress-section">
+        <div class="progress-card">
+          <p class="progress-label">Completed</p>
+          <p class="progress-value" id="completed">0</p>
+        </div>
+        <div class="progress-card">
+          <p class="progress-label">Remaining</p>
+          <p class="progress-value" id="remaining">0</p>
+        </div>
+      </div>
+      <div class="action-buttons">
+        <button class="reset-btn" onclick="resetWorkout()">Reset</button>
+        <button class="complete-btn" onclick="completeWorkout()">Mark done</button>
+      </div>
+    </div>
+    
+    <div class="stats-panel">
+      <h3>Overall progress</h3>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <p class="stat-label">Current ball speed</p>
+          <p class="stat-value">150 mph</p>
+        </div>
+        <div class="stat-item">
+          <p class="stat-label">Target (4-6 wks)</p>
+          <p class="stat-value">156-160</p>
+        </div>
+        <div class="stat-item">
+          <p class="stat-label">Workouts done</p>
+          <p class="stat-value" id="totalCompleted">0</p>
+        </div>
+        <div class="stat-item">
+          <p class="stat-label">Current streak</p>
+          <p class="stat-value" id="streak">0</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="footer">
+    <p>Track your progress. Increase your power. 💪</p>
+  </div>
+
+  <script>
+    const workouts = {
+      1: { title: "Rotation Power", subtitle: "Core & rotational velocity", exercises: [
+        { name: "Warm-up: Arm circles + torso twists", reps: "2 min", defaultWeight: "—" },
+        { name: "Cable wood chops (high-to-low)", reps: "12 each side", defaultWeight: "" },
+        { name: "Medicine ball slam", reps: "15", defaultWeight: "20-25 lb" },
+        { name: "Pallof press (cable)", reps: "12 each side", defaultWeight: "" },
+        { name: "Landmine rotation", reps: "10 each side", defaultWeight: "" },
+        { name: "Med ball rotational toss (wall)", reps: "15 each side", defaultWeight: "14 lb" },
+        { name: "Cable chops (low-to-high)", reps: "12 each side", defaultWeight: "" },
+        { name: "Dead bug with rotation", reps: "12 each side", defaultWeight: "" },
+        { name: "Bird dog twists", reps: "12 each side", defaultWeight: "" }
+      ]},
+      2: { title: "Lower Body Blast", subtitle: "Hip explosiveness & ground force", exercises: [
+        { name: "Warm-up: Jump rope + leg swings", reps: "2 min", defaultWeight: "—" },
+        { name: "Barbell deadlift", reps: "5", defaultWeight: "" },
+        { name: "Kettlebell swings", reps: "20", defaultWeight: "53 lb" },
+        { name: "Dumbbell split squat (rear foot elevated)", reps: "8 each leg", defaultWeight: "" },
+        { name: "Box jumps or jump squats", reps: "8", defaultWeight: "" },
+        { name: "Single-leg KB deadlift", reps: "8 each side", defaultWeight: "" },
+        { name: "Dumbbell jump squats", reps: "12", defaultWeight: "" },
+        { name: "Bulgarian split squat", reps: "10 each leg", defaultWeight: "" },
+        { name: "Glute bridge hold + pulse", reps: "20 pulses", defaultWeight: "" }
+      ]},
+      3: { title: "Upper Power", subtitle: "Chest, shoulder & arm speed", exercises: [
+        { name: "Warm-up: Band pull-aparts + arm circles", reps: "2 min", defaultWeight: "—" },
+        { name: "Dumbbell bench press (explosive)", reps: "6", defaultWeight: "" },
+        { name: "Medicine ball chest pass (wall)", reps: "12", defaultWeight: "12 lb" },
+        { name: "Barbell bent-over row", reps: "5", defaultWeight: "" },
+        { name: "Dumbbell push press", reps: "8", defaultWeight: "" },
+        { name: "Plyometric push-ups", reps: "8-10", defaultWeight: "" },
+        { name: "Single-arm cable row (explosive)", reps: "10 each side", defaultWeight: "" },
+        { name: "Dumbbell pullovers (chest/shoulder)", reps: "12", defaultWeight: "" },
+        { name: "Tricep rope pushdown (fast)", reps: "15", defaultWeight: "" }
+      ]},
+      4: { title: "Full Chain", subtitle: "Integrated power transfer", exercises: [
+        { name: "Warm-up: Inchworms + cat-cow", reps: "2 min", defaultWeight: "—" },
+        { name: "Power clean (from hang)", reps: "3", defaultWeight: "" },
+        { name: "Front squat + press", reps: "6", defaultWeight: "" },
+        { name: "Kettlebell Turkish get-up", reps: "3 each side", defaultWeight: "" },
+        { name: "Dumbbell thruster", reps: "8", defaultWeight: "" },
+        { name: "Barbell good morning", reps: "8", defaultWeight: "" },
+        { name: "Med ball slam + jump squat combo", reps: "8", defaultWeight: "20 lb" },
+        { name: "Single-leg RDL w/ dumbbell", reps: "8 each leg", defaultWeight: "" },
+        { name: "Farmer carry (heavy) + side shuffle", reps: "40 ft", defaultWeight: "" }
+      ]}
+    };
+
+    let currentWorkout = 1;
+    let deferredPrompt = null;
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js').catch(e => {
+        console.log('SW registration failed:', e);
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installPrompt').classList.add('show');
+    });
+
+    function installApp() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(() => {
+          deferredPrompt = null;
+          dismissInstall();
+        });
+      }
+    }
+
+    function dismissInstall() {
+      document.getElementById('installPrompt').classList.remove('show');
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem('golfPowerState');
+      return saved ? JSON.parse(saved) : { workouts: { 1: {}, 2: {}, 3: {}, 4: {} }, completedDates: [] };
+    }
+
+    function saveState(state) {
+      localStorage.setItem('golfPowerState', JSON.stringify(state));
+    }
+
+    function switchWorkout(num) {
+      currentWorkout = num;
+      document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === num - 1);
+      });
+      renderWorkout();
+    }
+
+    function toggleExercise(workoutNum, index) {
+      const state = loadState();
+      if (!state.workouts[workoutNum]) state.workouts[workoutNum] = {};
+      state.workouts[workoutNum][`checked_${index}`] = !state.workouts[workoutNum][`checked_${index}`];
+      saveState(state);
+      renderWorkout();
+    }
+
+    function updateWeight(workoutNum, index, value) {
+      const state = loadState();
+      if (!state.workouts[workoutNum]) state.workouts[workoutNum] = {};
+      state.workouts[workoutNum][`weight_${index}`] = value;
+      saveState(state);
+    }
+
+    function resetWorkout() {
+      const state = loadState();
+      state.workouts[currentWorkout] = {};
+      saveState(state);
+      renderWorkout();
+    }
+
+    function completeWorkout() {
+      const state = loadState();
+      const today = new Date().toISOString().split('T')[0];
+      if (!state.completedDates.includes(today)) {
+        state.completedDates.push(today);
+      }
+      state.workouts[currentWorkout] = {};
+      saveState(state);
+      renderWorkout();
+      updateStats();
+    }
+
+    function updateStats() {
+      const state = loadState();
+      const today = new Date().toISOString().split('T')[0];
+      let streak = 0;
+      let currentDate = new Date(today);
+      
+      while (state.completedDates.includes(currentDate.toISOString().split('T')[0])) {
+        streak++;
+        currentDate.setDate(currentDate.getDate() - 1);
+      }
+      
+      document.getElementById('totalCompleted').textContent = state.completedDates.length;
+      document.getElementById('streak').textContent = streak;
+    }
+
+    function renderWorkout() {
+      const workout = workouts[currentWorkout];
+      const state = loadState();
+      const workoutState = state.workouts[currentWorkout] || {};
+      
+      document.getElementById('workoutTitle').textContent = workout.title;
+      document.getElementById('workoutSubtitle').textContent = workout.subtitle;
+      
+      const list = document.getElementById('exerciseList');
+      list.innerHTML = '';
+      
+      let completed = 0;
+      workout.exercises.forEach((ex, i) => {
+        const isChecked = workoutState[`checked_${i}`] || false;
+        const weight = workoutState[`weight_${i}`] || ex.defaultWeight;
+        if (isChecked) completed++;
+        
+        const item = document.createElement('div');
+        item.className = 'exercise-item' + (isChecked ? ' checked' : '');
+        item.innerHTML = `
+          <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleExercise(${currentWorkout}, ${i})">
+          <div class="exercise-info">
+            <p class="exercise-name${isChecked ? ' checked' : ''}">${ex.name}</p>
+            <p class="exercise-meta">${ex.reps}</p>
+          </div>
+          <div class="exercise-weight">
+            <input type="text" value="${weight}" onchange="updateWeight(${currentWorkout}, ${i}, this.value)" placeholder="wt" ${ex.defaultWeight === '—' ? 'disabled' : ''}>
+          </div>
+        `;
+        list.appendChild(item);
+      });
+      
+      document.getElementById('completed').textContent = completed;
+      document.getElementById('remaining').textContent = workout.exercises.length - completed;
+    }
+
+    renderWorkout();
+    updateStats();
+  </script>
+</body>
+</html>
